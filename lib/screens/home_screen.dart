@@ -1,7 +1,6 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
 import 'package:suba_mobprog/constants.dart';
-import 'package:suba_mobprog/screens/friends_screen.dart';
 import 'package:suba_mobprog/screens/newsfeed_screen.dart';
 import 'package:suba_mobprog/screens/notification_screen.dart';
 import 'package:suba_mobprog/screens/profile_screen.dart';
@@ -19,9 +18,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final PageController _pageController = PageController();
   final List<String> _titles = const [
     'BaddiesHub',
-    'Friends',
     'Notifications',
-    'Profile',
+    'Yhvhan Suba',
   ];
 
   @override
@@ -42,7 +40,6 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: const <Widget>[
           NewsfeedScreen(),
-          FriendsScreen(),
           NotificationScreen(),
           ProfileScreen(),
         ],
@@ -59,7 +56,6 @@ class _HomeScreenState extends State<HomeScreen> {
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Friends'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',

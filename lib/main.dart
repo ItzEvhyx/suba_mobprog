@@ -1,6 +1,5 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/material.dart';
-import 'package:suba_mobprog/screens/friends_screen.dart';
 import 'package:suba_mobprog/screens/home_screen.dart';
 import 'package:suba_mobprog/screens/newsfeed_screen.dart';
 import 'package:suba_mobprog/screens/notification_screen.dart';
@@ -27,7 +26,6 @@ class MainApp extends StatelessWidget {
           routes: {
             "/newsfeed": (context) => const NewsfeedScreen(),
             "/home": (context) => const HomeScreen(),
-            "/friends": (context) => const FriendsScreen(),
             "/notifications": (context) => const NotificationScreen(),
             "/profile": (context) => const ProfileScreen(),
           },

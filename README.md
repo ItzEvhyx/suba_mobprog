@@ -66,3 +66,21 @@ For the enhancements, I updated the app step by step:
 | Newsfeed (BaddiesHub) | Notifications |
 | :---: | :---: |
 | ![Newsfeed Output](screenshots/newsfeed_output.jpg) | ![Notifications Output](screenshots/notifications_output.jpg) |
+
+---
+
+## Lab Activity 3: Discussion
+
+### Discussion Question
+
+**Discuss how you integrate the widgets to another screen. What are the challenges that you've encountered and how you addressed it.**
+
+### Answer
+
+To integrate the widgets into `profile_screen.dart`, I imported our reusable widgets (`PostCard`, `CustomInfo`, `CustomButton`, and `CustomText`) and placed them inside the profile layout. I used `DefaultTabController`, `TabBar`, and `TabBarView` to organize the profile into three tabs: `PostCard` for the **Posts** tab, `CustomInfo` for the **About** tab, and `GridView.count` for the **Photos** tab. Finally, I connected `ProfileScreen` to `HomeScreen` inside the `PageView` and `BottomNavigationBar`.
+
+**Challenges and How I Addressed Them:**
+
+- **Broken imports after renaming files:** Renaming `newsfeed_card.dart` to `post_card.dart` and `notification_widget.dart` to `custom_info.dart` caused missing import and class errors across screens. I renamed the widget classes to `PostCard` and `CustomInfo` and updated all imports and references.
+- **Handling both asset and network images:** Posts and info items needed to support local assets, network URLs, and empty values. I added a URL check to switch between `Image.network` and `Image.asset`, with fallback icons when the path is empty or fails to load.
+- **Asset filename mismatches:** The new profile and cover photos used `.jpeg` extensions instead of `.jpg`. Checking the exact filenames in `assets/images/` and updating the paths resolved the issue.

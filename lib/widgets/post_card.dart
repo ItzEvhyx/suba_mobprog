@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:suba_mobprog/constants.dart';
 import 'package:suba_mobprog/widgets/custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -13,8 +13,9 @@ class NewsfeedCard extends StatelessWidget {
   final bool? hasImage;
   final String? imagePath;
   final String? profilePic;
+  final String? avatarImage;
 
-  const NewsfeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -25,7 +26,89 @@ class NewsfeedCard extends StatelessWidget {
     this.hasImage,
     this.imagePath,
     this.profilePic,
+    this.avatarImage,
   });
+
+  bool _isNetworkPath(String path) {
+    final trimmed = path.trim().toLowerCase();
+    return trimmed.startsWith('http://') || trimmed.startsWith('https://');
+  }
+
+  Widget _buildAvatar(String? rawPath, {double radius = 20}) {
+    final path = rawPath?.trim() ?? '';
+    final size = radius * 2;
+
+    Widget fallback() => CircleAvatar(
+          radius: radius,
+          backgroundColor: Colors.grey[300],
+          child: Icon(Icons.person, size: radius, color: Colors.black54),
+        );
+
+    if (path.isEmpty) {
+      return fallback();
+    }
+
+    if (_isNetworkPath(path)) {
+      return ClipOval(
+        child: Image.network(
+          path,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback(),
+        ),
+      );
+    }
+
+    return ClipOval(
+      child: Image.asset(
+        path,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => fallback(),
+      ),
+    );
+  }
+
+  Widget _buildPostImage() {
+    if (hasImage != true) {
+      return const SizedBox.shrink();
+    }
+
+    final path = imagePath?.trim() ?? '';
+    Widget fallback() => Container(
+          height: ScreenUtil().setHeight(180),
+          width: double.infinity,
+          color: Colors.grey[200],
+          alignment: Alignment.center,
+          child: const Icon(
+            Icons.broken_image_outlined,
+            size: 40,
+            color: Colors.grey,
+          ),
+        );
+
+    if (path.isEmpty) {
+      return fallback();
+    }
+
+    if (_isNetworkPath(path)) {
+      return Image.network(
+        path,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (_, _, _) => fallback(),
+      );
+    }
+
+    return Image.asset(
+      path,
+      width: double.infinity,
+      fit: BoxFit.cover,
+      errorBuilder: (_, _, _) => fallback(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +116,13 @@ class NewsfeedCard extends StatelessWidget {
     final screenUtilWidth = ScreenUtil().setWidth(10);
     final screenUtilFontUserNameSize = ScreenUtil().setSp(15);
     final screenUtilIconSize = ScreenUtil().setSp(15);
+
+    final resolvedAvatar =
+        (avatarImage != null && avatarImage!.trim().isNotEmpty)
+            ? avatarImage
+            : (profilePic != null && profilePic!.trim().isNotEmpty)
+                ? profilePic
+                : '';
 
     return Card(
       margin: EdgeInsets.all(screenUtilSp),
@@ -44,12 +134,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: AssetImage(
-                    profilePic ?? imagePath ?? 'assets/images/choi_pfp.jpg',
-                  ),
-                ),
+                _buildAvatar(resolvedAvatar, radius: 20),
                 SizedBox(width: screenUtilWidth),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -79,8 +164,8 @@ class NewsfeedCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                Spacer(),
-                Icon(Icons.more_horiz),
+                const Spacer(),
+                const Icon(Icons.more_horiz),
               ],
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
@@ -93,9 +178,7 @@ class NewsfeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            hasImage == true && imagePath != null
-                ? Image(image: AssetImage(imagePath!))
-                : SizedBox.shrink(),
+            _buildPostImage(),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -104,7 +187,7 @@ class NewsfeedCard extends StatelessWidget {
                   onPressed: () {
                     // print('Like button pressed');
                   },
-                  icon: Icon(Icons.thumb_up, color: fbPrimary),
+                  icon: const Icon(Icons.thumb_up, color: fbPrimary),
                   label: CustomText(
                     text: (numOfLikes ?? 0).toString(),
                     fontSize: ScreenUtil().setSp(12),
@@ -113,7 +196,7 @@ class NewsfeedCard extends StatelessWidget {
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: Icon(Icons.comment, color: fbDarkPrimary),
+                  icon: const Icon(Icons.comment, color: fbDarkPrimary),
                   label: CustomText(
                     text: 'Comment (${numOfComments ?? 0})',
                     fontSize: ScreenUtil().setSp(12),
@@ -122,7 +205,7 @@ class NewsfeedCard extends StatelessWidget {
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: Icon(Icons.redo, color: fbDarkPrimary),
+                  icon: const Icon(Icons.redo, color: fbDarkPrimary),
                   label: CustomText(
                     text: 'Share (${numOfShares ?? 0})',
                     fontSize: ScreenUtil().setSp(12),
@@ -134,10 +217,7 @@ class NewsfeedCard extends StatelessWidget {
 
             Row(
               children: [
-                const CircleAvatar(
-                  radius: 15,
-                  backgroundImage: AssetImage('assets/images/choi_pfp.jpg'),
-                ),
+                _buildAvatar('assets/images/choi_pfp.jpg', radius: 15),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(

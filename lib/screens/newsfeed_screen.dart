@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:suba_mobprog/widgets/newsfeed_card.dart';
+import 'package:suba_mobprog/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -9,7 +9,7 @@ class NewsfeedScreen extends StatelessWidget {
     return ListView(
       children: const [
         // 1. Image post 1
-        NewsfeedCard(
+        PostCard(
           userName: 'Yhvhan Suba',
           postContent:
               'Long live Asian Baddies. #IloveABGS #Nihao #FeelingLikeJensenHuang',
@@ -22,7 +22,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/asian_gf.jpg',
         ),
         // 2. Image post 2
-        NewsfeedCard(
+        PostCard(
           userName: 'Yhvhan Suba',
           postContent:
               'Felt cute, might delete later. #TechCEO #LFChineseSpy #Nvidea',
@@ -35,7 +35,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/choi.jpg',
         ),
         // 3. Text post 1
-        NewsfeedCard(
+        PostCard(
           userName: 'Jensen Huang',
           postContent:
               'The more GPUs you buy, the more you save. Just put on a fresh leather jacket for today\'s keynote.',
@@ -47,7 +47,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/kurosaki.jpg',
         ),
         // 4. Image post 3
-        NewsfeedCard(
+        PostCard(
           userName: 'Kyle Zoleta',
           postContent:
               'Me squinting at the projector from the back row during Mobile Programming class.',
@@ -60,7 +60,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/cat_bad_eyesight.jpg',
         ),
         // 5. Image post 4
-        NewsfeedCard(
+        PostCard(
           userName: 'Harry Lagto',
           postContent:
               'When the code compiles on the first try with zero warnings.',
@@ -73,7 +73,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/freaky_cat.jpg',
         ),
         // 6. Text post 2
-        NewsfeedCard(
+        PostCard(
           userName: 'Sam Altman',
           postContent:
               'Shipping something big next week. Please don\'t ask for the exact release date yet.',
@@ -85,7 +85,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/yuusuke.jpg',
         ),
         // 7. Image post 5
-        NewsfeedCard(
+        PostCard(
           userName: 'Bruce Cuevas',
           postContent: 'Wolfcut supremacy is undefeated. #HairGoals #Vibes',
           date: '10 hours ago',
@@ -97,7 +97,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/girl_wolfcut.jpg',
         ),
         // 8. Image post 6
-        NewsfeedCard(
+        PostCard(
           userName: 'Mark Dwayne',
           postContent: 'Bankai mode activated for finals week. #Bleach #Anime',
           date: '12 hours ago',
@@ -109,7 +109,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/kurosaki.jpg',
         ),
         // 9. Text post 3
-        NewsfeedCard(
+        PostCard(
           userName: 'Post Malone',
           postContent:
               'Late night studio session going crazy right now. New acoustic track coming soon!',
@@ -121,7 +121,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/rintatou.jpg',
         ),
         // 10. Image post 7
-        NewsfeedCard(
+        PostCard(
           userName: 'David Jamandre',
           postContent: 'Peak character design right here. #AnimeNight',
           date: '1 day ago',
@@ -133,7 +133,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/rintatou.jpg',
         ),
         // 11. Image post 8
-        NewsfeedCard(
+        PostCard(
           userName: 'Joseph Lontoc',
           postContent: 'Weekend rewatch marathon starting now! #ChillDay',
           date: '2 days ago',
@@ -145,7 +145,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/saku.jpg',
         ),
         // 12. Text post 4
-        NewsfeedCard(
+        PostCard(
           userName: 'Ken Ken Espiritu',
           postContent:
               'Spent 2 hours debugging a Flutter error only to realize I forgot a single semicolon. Send coffee.',
@@ -157,7 +157,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/cat_bad_eyesight.jpg',
         ),
         // 13. Image post 9
-        NewsfeedCard(
+        PostCard(
           userName: 'Anton Yohann',
           postContent: 'Classic throwback energy. Spirit Gun ready! #RetroAnime',
           date: '3 days ago',
@@ -169,7 +169,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/yuusuke.jpg',
         ),
         // 14. Image post 10
-        NewsfeedCard(
+        PostCard(
           userName: 'Kim Jeong',
           postContent: 'New profile pic check! What do you guys think?',
           date: '4 days ago',
@@ -181,7 +181,7 @@ class NewsfeedScreen extends StatelessWidget {
           profilePic: 'assets/images/choi_pfp.jpg',
         ),
         // 15. Text post 5
-        NewsfeedCard(
+        PostCard(
           userName: 'Reggie Raz',
           postContent:
               'Anyone down for iced coffee and basketball after lab class today?',
