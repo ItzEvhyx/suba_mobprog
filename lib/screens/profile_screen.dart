@@ -228,24 +228,28 @@ class _ProfileScreenState extends State<ProfileScreen> {
       children: [
         CustomInfo(
           name: 'Works',
+          atProfiles: true,
           post: 'Founder & CEO at BaddiesHub',
           description: 'Building mobile apps and future Tech CEO',
           avatarImage: 'assets/images/choi_profile.jpeg',
         ),
         CustomInfo(
           name: 'Education',
+          atProfiles: true,
           post: 'Mobile Programming (INF245MWA)',
           description: 'Studying Flutter and mobile app development',
           avatarImage: 'assets/images/choi_profile.jpeg',
         ),
         CustomInfo(
           name: 'Location',
+          atProfiles: true,
           post: 'Lives in Manila, Philippines',
           description: 'Current hometown and base',
           avatarImage: 'assets/images/choi_profile.jpeg',
         ),
         CustomInfo(
           name: 'Hobbies',
+          atProfiles: true,
           post: 'Coding, Anime & Basketball',
           description: 'Iced coffee, late-night debugging, and weekend marathons',
           avatarImage: 'assets/images/choi_profile.jpeg',

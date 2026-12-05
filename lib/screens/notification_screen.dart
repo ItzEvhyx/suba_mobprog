@@ -16,11 +16,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
       color: Colors.white,
       width: ScreenUtil().screenWidth,
       child: Column(
-        children: [
+        children: const [
           CustomInfo(
-            description: 'Sample description',
-            post: 'Sample Post',
-            name: 'Sample Name',
+            name: 'Yhvhan Suba',
+            post: 'Late-night lighting and double peace signs.',
+            description: 'Shared a photo',
+            date: '2 hours ago',
+            numOfLikes: 10,
+            avatarImage: 'assets/images/choi_profile.jpeg',
+            imageUrl: 'assets/images/asian_gf.jpg',
           ),
           Divider(),
         ],
